@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Laravel\Models\Admin;
 use App\Laravel\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -16,9 +17,24 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // User::factory()->create([
+        //     'name' => 'Test User',
+        //     'email' => 'test@example.com',
+        // ]);
+
+        for ($i = 1; $i <= 15; $i++) {
+            Admin::create([
+                'username' => 'ADMIN' . $i,
+                'email' => 'admin' . $i . '@gmail.com',
+                'password' => bcrypt('password'),
+            ]);
+
+            User::create([
+                'first_name' => 'USER',
+                'last_name' => $i,
+                'email' => 'user' . $i . '@gmail.com',
+                'password' => bcrypt('password'),
+            ]);
+        }
     }
 }

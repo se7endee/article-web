@@ -1,41 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome – Laravel 12 App</title>
-    <!-- Bootstrap CSS via CDN (you can bundle locally if preferred) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light min-vh-100 d-flex flex-column">
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-    <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="#">Laravel 12</a>
-        <span class="navbar-text text-muted">
-                A Modern PHP Framework
-            </span>
-    </div>
-</nav>
-<main class="flex-fill d-flex align-items-center justify-content-center">
-    <div class="container text-center py-5">
-        <h1 class="display-4 fw-bold mb-3 text-dark">Welcome to Your Laravel 12 Application</h1>
-        <p class="lead text-secondary mb-4">
-            You're running Laravel 12 with a custom structure and modern tooling.
-        </p>
-        <div class="d-flex justify-content-center gap-2">
-            <a href="https://laravel.com/docs/12.x" target="_blank" class="btn btn-primary btn-lg">
-                Documentation
-            </a>
-            <a href="{{ url('/health') }}" class="btn btn-outline-secondary btn-lg">
-                Health Check
-            </a>
+@extends('web._layout.main')
+
+@section('content')
+    <main>
+        <div class="row g-4">
+            <div class="col-12 col-lg-8">
+                <article>
+                    <a href="{{ route('web.article') }}" class="story-link">
+                        <img src="{{ asset('assets/images/article-' . rand(1, 5) . '.jpg') }}" class="story-img wide"
+                            alt="">
+                        <h1 class="headline headline-xl mb-2">{{ $title }}</h1>
+                    </a>
+                    <p class="meta">By <strong>Ipsum Dolor</strong> &middot; Nov {{ rand(1, 30) }},
+                        {{ rand(2020, 2026) }}
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-12 col-lg-4 side-col">
+                <div class="section-label">Latest</div>
+                <ul class="story-list">
+                    @for ($i = 0; $i < 5; $i++)
+                        <li>
+                            <a href="{{ route('web.article') }}" class="story-link headline headline-sm d-block">
+                                {{ $title }}
+                            </a>
+                            <span class="meta">Nov {{ rand(1, 30) }}, {{ rand(2020, 2026) }}</span>
+                        </li>
+                    @endfor
+                </ul>
+            </div>
         </div>
-    </div>
-</main>
-<footer class="text-center text-muted py-3 mt-auto">
-    &copy; {{ date('Y') }} Laravel 12 Starter. Built with ❤️.
-</footer>
-<!-- Bootstrap JS via CDN (optional, for dynamic components) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+
+        <hr class="my-4">
+
+        <div class="section-label">Top stories</div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @for ($i = 0; $i < 6; $i++)
+                <div class="col">
+                    <article>
+                        <img src="{{ asset('assets/images/article-' . rand(1, 5) . '.jpg') }}" class="story-img"
+                            alt="">
+                        <a href="{{ route('web.article') }}" class="story-link headline headline-md d-block mb-1">
+                            {{ $title }}
+                        </a>
+                        <p class="meta">By <strong>Ipsum Dolor</strong> &middot; Nov {{ rand(1, 30) }},
+                            {{ rand(2020, 2026) }}</p>
+                    </article>
+                </div>
+            @endfor
+        </div>
+
+        <hr class="my-5">
+
+        <div class="section-label">More to read</div>
+        <div class="row g-5">
+            @for ($col = 0; $col < 2; $col++)
+                <div class="col-12 col-lg-6">
+                    <ul class="story-list">
+                        @for ($i = 0; $i < 3; $i++)
+                            <li class="d-flex gap-3">
+                                <img src="{{ asset('assets/images/article-' . rand(6, 10) . '.jpg') }}"
+                                    class="story-img thumb" alt="">
+                                <div>
+                                    <a href="{{ route('web.article') }}" class="story-link headline headline-sm d-block">
+                                        {{ $title }}
+                                    </a>
+                                    <span class="meta">Nov {{ rand(1, 30) }}, {{ rand(2020, 2026) }}</span>
+                                </div>
+                            </li>
+                        @endfor
+                    </ul>
+                </div>
+            @endfor
+        </div>
+    </main>
+@endsection
