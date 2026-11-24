@@ -65,14 +65,23 @@ class UserAccountManagementController extends Controller
         DB::beginTransaction();
 
         try {
-            $user = User::find($id);
-            $user->restricted_at = now();
+
+            $user = User::findOrFail($id);
+
+            if ($user->restricted_at) {
+                $user->restricted_at = null;
+                $msg = "unrestricted";
+            } else {
+                $user->restricted_at = now();
+                $msg = "restricted";
+            }
+
             $user->save();
 
             DB::commit();
 
             session()->flash('notification-status', 'success');
-            session()->flash('notification-msg', 'Account restricted successfully!');
+            session()->flash('notification-msg', 'Account ' . $msg . ' successfully!');
             return redirect()->route('backoffice.user_account_management.show', $user);
         } catch (\Exception $e) {
             DB::rollback();
