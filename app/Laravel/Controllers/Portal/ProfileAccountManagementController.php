@@ -46,7 +46,7 @@ class ProfileAccountManagementController extends Controller
 
             session()->flash('notification-status', 'success');
             session()->flash('notification-msg', 'Account details successfully updated!');
-            return redirect()->route('porta.profile_management.show');
+            return redirect()->route('portal.profile_management.show');
         } catch (\Exception $e) {
             DB::rollback();
             session()->flash('notification-status', 'danger');

@@ -14,5 +14,4 @@ Route::group([
     Route::get('show/{id}', ['as' => 'show', 'uses' => 'UserAccountManagementController@show']);
 
     Route::post('restrict/{id}', ['as' => 'restrict', 'uses' => 'UserAccountManagementController@restrict']);
-    Route::post('unrestrict/{id}', ['as' => 'unrestrict', 'uses' => 'UserAccountManagementController@unrestrict']);
 });

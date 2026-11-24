@@ -139,13 +139,7 @@
                     <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">
                         Cancel
                     </button>
-                    <form method="POST"
-                        action="{{ route(
-                            $record->restricted_at
-                                ? 'backoffice.user_account_management.unrestrict'
-                                : 'backoffice.user_account_management.restrict',
-                            $record->id,
-                        ) }}">
+                    <form method="POST" action="{{ route('backoffice.user_account_management.restrict', $record->id) }}">
 
                         @csrf
                         <button type="submit"

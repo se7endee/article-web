@@ -23,7 +23,7 @@
 
             <div class="page-actions">
                 <a href="{{ route('portal.dashboard') }}" class="btn-outline-ink">Go Back</a>
-                <a href="{{ route('portal.profile_management.edit', $record->id) }}" class="btn-primary-ink">Edit
+                <a href="{{ route('portal.profile_management.edit') }}" class="btn-primary-ink">Edit
                     account</a>
             </div>
         </header>

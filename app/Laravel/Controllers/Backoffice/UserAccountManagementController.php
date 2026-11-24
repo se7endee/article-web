@@ -82,19 +82,26 @@ class UserAccountManagementController extends Controller
         }
     }
 
-    public function unrestrict(PageRequest $request, $id = null)
+    public function delete(PageRequest $request, $id = null)
     {
         DB::beginTransaction();
 
         try {
-            $user = User::find($id);
-            $user->restricted_at = null;
-            $user->save();
+
+            $user = User::withTrashed()->findOrFail($id);
+
+            if ($user->trashed()) {
+                $user->restore();
+                $msg = "restored";
+            } else {
+                $user->delete();
+                $msg = "deleted";
+            }
 
             DB::commit();
 
             session()->flash('notification-status', 'success');
-            session()->flash('notification-msg', 'Account unrestricted successfully!');
+            session()->flash('notification-msg', 'Account ' . $msg . ' successfully!');
             return redirect()->route('backoffice.user_account_management.show', $user);
         } catch (\Exception $e) {
             DB::rollback();
