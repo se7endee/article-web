@@ -3,6 +3,7 @@
 namespace App\Laravel\Requests\Portal;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Override;
 
 class UserAccountUpdateRequest extends FormRequest
@@ -10,11 +11,16 @@ class UserAccountUpdateRequest extends FormRequest
 
     public function rules()
     {
+        $id = $this->route('id') ?? auth('web')->id();
         $rules = [
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . auth()->id(),
-            'password' => 'nullable|min:8|confirmed',
+            'email' => [
+                'required',
+                'email',
+                Rule::unique('users', 'email')->ignore($id),
+            ],
+            'password' => 'nullable|string|min:8|confirmed',
         ];
 
         return $rules;

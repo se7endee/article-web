@@ -248,7 +248,7 @@
                         <label for="loginUsername">Username</label>
                         <input name="username" type="text" id="loginUsername"
                             class="form-control @error('username') is-invalid @enderror" value="{{ old('username') }}"
-                            autofocus required>
+                            autofocus >
                         @error('username')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
@@ -259,7 +259,7 @@
                         <div class="pass-wrap">
                             <input name="password" type="password" id="loginPassword"
                                 class="form-control @error('password') is-invalid @enderror"
-                                autocomplete="current-password" required>
+                                autocomplete="current-password" >
                             <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)"
                                 aria-label="Toggle password visibility">
                                 <i class="bi bi-eye" aria-hidden="true"></i>

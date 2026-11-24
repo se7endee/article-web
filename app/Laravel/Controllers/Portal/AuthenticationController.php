@@ -4,6 +4,7 @@ namespace App\Laravel\Controllers\Portal;
 
 use App\Laravel\Models\User;
 use App\Laravel\Requests\PageRequest;
+use App\Laravel\Requests\Portal\AuthenticateRequest;
 use App\Laravel\Requests\Portal\UserAccountStoreRequest;
 use Illuminate\Support\Facades\DB;
 
@@ -17,7 +18,7 @@ class AuthenticationController extends Controller
         return view('portal.auth.login', $this->data);
     }
 
-    public function authenticate(PageRequest $request)
+    public function authenticate(AuthenticateRequest $request)
     {
         $credentials = $request->only('email', 'password');
 

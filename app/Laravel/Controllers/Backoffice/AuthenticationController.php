@@ -5,6 +5,7 @@ namespace App\Laravel\Controllers\Backoffice;
 use App\Laravel\Models\Admin;
 use App\Laravel\Models\User;
 use App\Laravel\Requests\Backoffice\AdminAccountStoreRequest;
+use App\Laravel\Requests\Backoffice\AuthenticateRequest;
 use App\Laravel\Requests\PageRequest;
 use Illuminate\Support\Facades\DB;
 
@@ -18,7 +19,7 @@ class AuthenticationController extends Controller
         return view('backoffice.auth.login', $this->data);
     }
 
-    public function authenticate(PageRequest $request)
+    public function authenticate(AuthenticateRequest $request)
     {
         $credentials = $request->only('username', 'password');
 

@@ -214,15 +214,25 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label for="email" class="field-label">Email Address</label>
-                            <input name="email" type="email" class="form-control field-control" id="email"
-                                autocomplete="email" autofocus required>
+                            <label for="email" class="field-label @error('email') text-danger @enderror">Email
+                                address</label>
+                            <input name="email" type="email"
+                                class="form-control field-control @error('email') is-invalid @enderror" id="email"
+                                autocomplete="email" autofocus>
+                            @error('email')
+                                <div class="small text-danger">{{ $message }}</div>
+                            @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="password" class="field-label">Password</label>
-                            <input name="password" type="password" class="form-control field-control" id="password"
-                                required>
+                        <div class="mb-3">
+                            <label for="password"
+                                class="field-label @error('password') text-danger @enderror">Password</label>
+                            <input name="password" type="password"
+                                class="form-control field-control @error('password') is-invalid @enderror"
+                                id="password">
+                            @error('password')
+                                <div class="small text-danger">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <button class="btn btn-submit w-100" type="submit">Log in</button>

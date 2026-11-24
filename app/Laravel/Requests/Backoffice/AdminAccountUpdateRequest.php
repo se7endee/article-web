@@ -3,6 +3,7 @@
 namespace App\Laravel\Requests\Backoffice;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Override;
 
 class AdminAccountUpdateRequest extends FormRequest
@@ -12,11 +13,19 @@ class AdminAccountUpdateRequest extends FormRequest
     {
         $id = $this->route('id') ?? auth('admin')->id();
         $rules = [
-            'username' => 'required|string|max:255|unique:admins,username,' . $id,
-            'email' => 'required|email|unique:admins,email,' . $id,
+            'username' => [
+                'required',
+                'max:255',
+                Rule::unique('admins', 'username')->ignore($id),
+            ],
+            'email' => [
+                'required',
+                'string ',
+                'email',
+                Rule::unique('admins', 'email')->ignore($id),
+            ],
             'password' => 'nullable|string|min:8|confirmed',
         ];
-
         return $rules;
     }
 

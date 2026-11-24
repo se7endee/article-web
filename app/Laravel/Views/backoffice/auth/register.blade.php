@@ -308,7 +308,7 @@
                         <label for="registerEmail">Email Address</label>
                         <input name="email" type="email" id="registerEmail"
                             class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}"
-                            autofocus required>
+                            autofocus >
                         @error('email')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
@@ -318,7 +318,7 @@
                         <label for="registerUsername">Username</label>
                         <input name="username" type="text" id="registerUsername"
                             class="form-control @error('username') is-invalid @enderror" value="{{ old('username') }}"
-                            required>
+                            >
                         @error('username')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
@@ -354,7 +354,7 @@
                     </div>
 
                     <div class="form-check terms">
-                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" >
                         <label class="form-check-label" for="agreeTerms">
                             I have read and agree to the
                             <button type="button" class="link-brand" data-bs-toggle="modal"

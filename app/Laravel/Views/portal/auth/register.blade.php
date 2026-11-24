@@ -310,7 +310,7 @@
                                 address</label>
                             <input name="email" type="email"
                                 class="form-control field-control @error('email') is-invalid @enderror" id="email"
-                                autocomplete="email" autofocus required>
+                                autocomplete="email" autofocus>
                             @error('email')
                                 <div class="small text-danger">{{ $message }}</div>
                             @enderror
@@ -320,7 +320,7 @@
                             <label for="first_name" class="field-label @error('first_name') text-danger @enderror">First
                                 Name</label>
                             <input name="first_name" type="text" class="form-control field-control" id="first_name"
-                                autocomplete="first_name" required>
+                                autocomplete="first_name">
                             @error('first_name')
                                 <div class="small text-danger">{{ $message }}</div>
                             @enderror
@@ -330,7 +330,7 @@
                             <label for="last_name" class="field-label @error('last_name') text-danger @enderror">Last
                                 Name</label>
                             <input name="last_name" type="text" class="form-control field-control" id="last_name"
-                                autocomplete="last_name" required>
+                                autocomplete="last_name">
                             @error('last_name')
                                 <div class="small text-danger">{{ $message }}</div>
                             @enderror
@@ -341,7 +341,7 @@
                                 class="field-label @error('password') text-danger @enderror">Password</label>
                             <input name="password" type="password"
                                 class="form-control field-control @error('password') is-invalid @enderror"
-                                id="password" required>
+                                id="password">
                             @error('password')
                                 <div class="small text-danger">{{ $message }}</div>
                             @enderror
@@ -353,11 +353,11 @@
                                 class="field-label @error('password') text-danger @enderror">Confirm Password</label>
                             <input name="password_confirmation" type="password"
                                 class="form-control field-control @error('password') is-invalid @enderror"
-                                id="password_confirmation" required>
+                                id="password_confirmation">
                         </div>
 
                         <div class="form-check mb-4">
-                            <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                            <input class="form-check-input" type="checkbox" id="agreeTerms">
                             <label class="form-check-label check-label" for="agreeTerms">
                                 I have read and agree to the
                                 <button type="button" class="link-btn" data-bs-toggle="modal"
