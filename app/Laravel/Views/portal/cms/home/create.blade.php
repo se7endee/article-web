@@ -1,12 +1,40 @@
 @extends('portal._layout.main')
 
 @section('content')
-    Home
+    <form method="POST" action="">
+        @csrf
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="{{ route('portal.dashboard') }}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="">Cms</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('portal.cms.home') }}">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Create</li>
+            </ol>
+        </nav>
+        <div class="page-head">
+            <div>
+                <h1 class="page-title">Home Page Section</h1>
+                <p class="page-date">{{ now()->format('l, j F Y') }}</p>
 
-    <div id="editor">
-        <textarea class="form-control editor" name="answer"></textarea>
-    </div>
+            </div>
+            <button type="submit" class="btn-primary-ink">Add Section</button>
+        </div>
+
+        <div>
+            <label for="title" class="form-label-ink fs-6  mb-2 mx-1">Section Title:</label>
+            <div class="form-field">
+                <input name="title" type="text" id="title" class="form-control field-control" required>
+            </div>
+        </div>
+
+        <br>
+        <label class="form-label-ink fs-6 mb-2 mx-1 p-0">Section Content:</label>
+        <div id="editor">
+            <textarea class="form-control editor" name="content"></textarea>
+        </div>
+    </form>
 @endsection
+
 
 
 @section('page-scripts')

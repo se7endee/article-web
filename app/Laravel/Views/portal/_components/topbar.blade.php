@@ -5,10 +5,11 @@
             <i class="bi bi-list"></i>
         </button>
 
-        <p class="anton-regular fs-5 m-0"> Lorem Ipsum</p>
+        <a href="{{ route('web.home') }}" class="anton-regular fs-5 m-0 text-decoration-none text-black"> Lorem Ipsum</a>
     </div>
 
     <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <a href="#" class="btn-primary-ink-danger px-3 py-2 d-none d-lg-block ">Set up my domain</a>
 
         <div class="dropdown">
             <button type="button" class="profile-toggle btn p-0 border-0 bg-transparent" id="userDropdown"
@@ -34,6 +35,12 @@
                     <a class="dropdown-item d-flex align-items-center gap-2"
                         href="{{ route('portal.profile_management.show') }}">
                         <i class="bi bi-person-circle"></i> Profile
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('web.home') }}"
+                        target="_blank">
+                        <i class="bi bi-eye-fill"></i> Preview My Website
                     </a>
                 </li>
                 <li>

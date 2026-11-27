@@ -33,7 +33,7 @@
     </div>
 @endsection
 
-@section('page-styles')
+{{-- @section('page-styles')
     <style>
         .page-head {
             display: flex;
@@ -263,4 +263,4 @@
             line-height: 1.4;
         }
     </style>
-@endsection
+@endsection --}}
