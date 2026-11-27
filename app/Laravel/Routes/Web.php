@@ -9,13 +9,14 @@ Route::group([
     'namespace' => $namespace,
     'middleware' => ["web"]
 ], function () {
-    Route::get('/', ['as' => 'home', 'uses' => 'MainController@index']);
-    Route::get('about', ['as' => 'about', 'uses' => 'MainController@about']);
-    Route::get('contact', ['as' => 'contact', 'uses' => 'MainController@contact']);
+    Route::get('/', ['as' => 'home', 'uses' => 'HomeController']);
+    Route::get('about', ['as' => 'about', 'uses' => 'AboutController']);
+    Route::get('contact', ['as' => 'contact', 'uses' => 'ContactController']);
 
-    Route::get('articles', ['as' => 'articles', 'uses' => 'MainController@articles']);
-    Route::get('article', ['as' => 'article', 'uses' => 'MainController@article']);
+    Route::get('articles', ['as' => 'articles', 'uses' => 'ArticlesController']);
 
-    Route::get('articles/featured', ['as' => 'featured', 'uses' => 'MainController@featured']);
-    Route::get('articles/trending', ['as' => 'trending', 'uses' => 'MainController@trending']);
+    Route::get('articles/featured', ['as' => 'featured', 'uses' => 'FeaturedController']);
+    Route::get('articles/trending', ['as' => 'trending', 'uses' => 'TrendingController']);
+
+    Route::get('articles/{id}', ['as' => 'article', 'uses' => 'ArticleController']);
 });
