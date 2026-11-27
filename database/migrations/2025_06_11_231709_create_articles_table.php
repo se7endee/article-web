@@ -13,18 +13,29 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('user_id')->nullable();
-            $table->string('name')->nullable();
-            $table->text('description')->nullable();
-
-            $table->text('directory')->nullable();
-            $table->text('path')->nullable();
-            $table->string('filename')->nullable();
-            $table->string('source')->default("file")->nullable();
-
+            $table->bigInteger('user_id')->nullable()->index();
+            $table->string('title')->nullable();
+            $table->longText('content')->nullable();
+            $table->string('status')->nullable();
+            $table->integer('view')->default(0);
             $table->timestamps();
             $table->softDeletes();
         });
+
+        // Schema::create('articles', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->bigInteger('user_id')->nullable();
+        //     $table->string('name')->nullable();
+        //     $table->text('description')->nullable();
+
+        //     $table->text('directory')->nullable();
+        //     $table->text('path')->nullable();
+        //     $table->string('filename')->nullable();
+        //     $table->string('source')->default("file")->nullable();
+
+        //     $table->timestamps();
+        //     $table->softDeletes();
+        // });
     }
 
     /**

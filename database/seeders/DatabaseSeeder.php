@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Laravel\Models\Admin;
+use App\Laravel\Models\Article;
 use App\Laravel\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -29,12 +30,27 @@ class DatabaseSeeder extends Seeder
                 'password' => bcrypt('password'),
             ]);
 
-            User::create([
-                'first_name' => 'USER',
-                'last_name' => $i,
+            $user = User::create([
+                'first_name' => fake()->firstName(),
+                'last_name'  => fake()->lastName(),
                 'email' => 'user' . $i . '@gmail.com',
                 'password' => bcrypt('password'),
             ]);
+
+            for ($j = 1; $j <= 10; $j++) {
+                $createdAt = fake()->dateTimeBetween('-60 days', 'now');
+
+                Article::create([
+                    'user_id'    => $user->id,
+                    'title'      => rtrim(fake()->sentence(rand(6, 12)), '.'),
+                    'content'    => collect(fake()->paragraphs(rand(3, 5)))
+                        ->map(fn($p) => '<p>' . $p . '</p>')
+                        ->implode("\n"),
+                    'view'       => fake()->numberBetween(100, 1000),
+                    'created_at' => $createdAt,
+                    'updated_at' => $createdAt,
+                ]);
+            }
         }
     }
 }
