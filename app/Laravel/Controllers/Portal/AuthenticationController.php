@@ -22,6 +22,9 @@ class AuthenticationController extends Controller
     {
         $credentials = $request->only('email', 'password');
 
+
+        // dd($credentials);
+
         if (!auth('web')->attempt($credentials)) {
             session()->flash('notification-status', 'danger');
             session()->flash('notification-msg', 'Invalid credentials. Please try again.');
