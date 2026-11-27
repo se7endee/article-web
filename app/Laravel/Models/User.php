@@ -88,4 +88,14 @@ class User extends Authenticatable implements JWTSubject
             'password' => 'hashed',
         ];
     }
+
+    public function articles()
+    {
+        return $this->hasMany('App\Laravel\Models\Article', 'user_id', 'id');
+    }
+
+    public function pages()
+    {
+        return $this->hasMany('App\Laravel\Models\Article', 'user_id', 'id');
+    }
 }
