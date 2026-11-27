@@ -1,6 +1,9 @@
 <header>
     <div class="top-strip">
         <span>{{ now()->format('l, d F Y') }}</span>
+        @guest
+            <span>You are viewing as a guest</span>
+        @endguest
     </div>
 
     <div class="masthead">

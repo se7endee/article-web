@@ -9,22 +9,27 @@
         <hr class="mb-4">
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            @for ($i = 0; $i < 15; $i++)
+            @forelse ($records as $record)
                 <div class="col">
                     <article>
                         <img src="{{ asset('assets/images/article-' . rand(6, 10) . '.jpg') }}" class="story-img"
                             alt="">
-                        <a href="{{ route('web.article') }}" class="story-link headline headline-md d-block mb-1">
-                            {{ $title }}
+                        <a href="{{ route('web.article', $record->id) }}"
+                            class="story-link headline headline-md d-block mb-1">
+                            {{ $record->title }}
                         </a>
                         <div class="d-flex justify-content-between">
-                            <p class="meta">By <strong>Ipsum Dolor</strong></p>
-                            <p class="meta mx-3">Nov {{ rand(1, 30) }}, {{ rand(2020, 2026) }}</p>
+                            <p class="meta">By
+                                <strong>{{ $record->user->first_name . ' ' . $record->user->last_name }}</strong> &middot;
+                                <i class="bi bi-eye-fill mx-1"></i><strong>{{ $record->view }}</strong></p>
+                            <p class="meta mx-3">{{ $record->created_at->format('M j, Y') }}</p>
                         </div>
 
                     </article>
                 </div>
-            @endfor
+            @empty
+                <div class="col text-muted"> No data found</div>
+            @endforelse
         </div>
     </main>
 @endsection
