@@ -1,26 +1,20 @@
 <?php
 
-namespace App\Laravel\Requests\Portal;
+namespace App\Laravel\Requests\Backoffice;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Override;
 
-class UserAccountUpdateRequest extends FormRequest
+class UserAccountStoreRequest extends FormRequest
 {
 
     public function rules()
     {
-        $id = $this->route('id') ?? auth('web')->id();
         $rules = [
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => [
-                'required',
-                'email',
-                Rule::unique('users', 'email')->ignore($id),
-            ],
-            'password' => 'nullable|string|min:8|confirmed',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
         ];
 
         return $rules;
@@ -35,6 +29,7 @@ class UserAccountUpdateRequest extends FormRequest
             'email.required' => 'Email address is required.',
             'email.email' => 'Please provide a valid email address.',
             'email.unique' => 'This email address is already registered.',
+            'password.required' => 'Password is required.',
             'password.min' => 'Password must be at least 8 characters long.',
             'password.confirmed' => 'Password confirmation does not match.',
         ];

@@ -8,6 +8,5 @@ class Controller extends BaseController
 {
 
     protected $data;
-    protected $auth_id;
     public function __construct() {}
 }

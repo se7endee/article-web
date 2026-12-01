@@ -19,7 +19,7 @@ Route::group([
 
         Route::post('logout', ['as' => 'logout', 'uses' => 'AuthenticationController@logout']);
 
-        include_once app_path('Laravel/Routes/Portal/ProfileAccountManagement.php');
+        include_once app_path('Laravel/Routes/Portal/Settings.php');
         include_once app_path('Laravel/Routes/Portal/Cms/About.php');
         include_once app_path('Laravel/Routes/Portal/Cms/Contact.php');
         include_once app_path('Laravel/Routes/Portal/Cms/FAQ.php');

@@ -76,8 +76,10 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Account ID</th>
-                            <td>{{ $record->id }}</td>
+                            <th scope="row">Email Address</th>
+                            <td class="text-break">
+                                {{ $record->email }}
+                            </td>
                         </tr>
                         <tr>
                             <th scope="row">First Name</th>
@@ -88,9 +90,9 @@
                             <td class="text-break">{{ $record->last_name }}</td>
                         </tr>
                         <tr>
-                            <th scope="row">Email Address</th>
+                            <th scope="row">Domain Name</th>
                             <td class="text-break">
-                                {{ $record->email }}
+                                {{ $record->domain ?? '---' }}
                             </td>
                         </tr>
                         <tr>
@@ -139,7 +141,7 @@
                     <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">
                         Cancel
                     </button>
-                    <form method="POST" action="{{ route('backoffice.user_account_management.restrict', $record->id) }}">
+                    <form method="POST" action="">
 
                         @csrf
                         <button type="submit"
@@ -156,7 +158,7 @@
 @section('page-styles')
     <style>
         .page {
-            max-width: 880px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 

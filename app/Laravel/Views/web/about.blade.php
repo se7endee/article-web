@@ -5,7 +5,7 @@
         <div class="row g-5">
             <div class="col-12 col-lg-7">
 
-                @auth('web')
+                @if (request()->route('domain'))
                     <h1 class="headline headline-xl mb-1">
                         {{ $about_us->title ?? 'This text is placeholder, Please fill the corresponding page field' }}
                     </h1>
@@ -39,7 +39,7 @@
                         <h2 class="mt-5">Where we're going</h2>
                         <p class="deck">{{ $placeholder }}</p>
                     </div>
-                @endauth
+                @endif
             </div>
 
             <div class="col-12 col-lg-5">
@@ -68,7 +68,7 @@
                 <div class="section-label fs-5">Frequently asked questions</div>
 
 
-                @auth('web')
+                @if (request()->route('domain'))
                     @forelse ($records['faq'] as $record)
                         <div class="accordion" id="faq">
                             <div class="accordion-item">
@@ -133,15 +133,10 @@
                                 </div>
                             </div>
                     @endfor
-                @endauth
+                @endif
 
             </div>
         </div>
         </div>
     </main>
 @endsection
-
-
-{{-- @auth('web')
-                    @else
-                    @endauth --}}

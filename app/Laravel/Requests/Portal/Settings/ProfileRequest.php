@@ -1,20 +1,25 @@
 <?php
 
-namespace App\Laravel\Requests\Portal;
+namespace App\Laravel\Requests\Portal\Settings;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Override;
 
-class UserAccountStoreRequest extends FormRequest
+class ProfileRequest extends FormRequest
 {
 
     public function rules()
     {
+        $id = auth('web')->id();
         $rules = [
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
+            'email' => [
+                'required',
+                'email',
+                Rule::unique('users', 'email')->ignore($id),
+            ],
         ];
 
         return $rules;
@@ -29,9 +34,6 @@ class UserAccountStoreRequest extends FormRequest
             'email.required' => 'Email address is required.',
             'email.email' => 'Please provide a valid email address.',
             'email.unique' => 'This email address is already registered.',
-            'password.required' => 'Password is required.',
-            'password.min' => 'Password must be at least 8 characters long.',
-            'password.confirmed' => 'Password confirmation does not match.',
         ];
     }
 }

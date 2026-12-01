@@ -2,7 +2,6 @@
 
 @section('content')
     <div class="page">
-
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-3 fs-6">
                 <li class="breadcrumb-item"><a class="text-reset" href="{{ route('backoffice.dashboard') }}">Dashboard</a></li>
@@ -13,25 +12,30 @@
         </nav>
 
         <div class="card detail-card">
+            <form method="POST" action="">
+                @csrf
+                <div class="summary">
+                    <div class="summary-user">
+                        <span class="avatar" aria-hidden="true">
+                            {{ mb_strtoupper(mb_substr($record->first_name, 0, 1)) }}
+                        </span>
+                        <div class="min-w-0">
+                            <h1 class="summary-name text-break">{{ $record->first_name }} {{ $record->last_name }}</h1>
+                            <div class="summary-email text-break">{{ $record->email }}</div>
+                        </div>
+                    </div>
 
-            <div class="summary">
-                <div class="summary-user">
-                    <span class="avatar" aria-hidden="true">
-                        {{ mb_strtoupper(mb_substr($record->first_name, 0, 1)) }}
-                    </span>
-                    <div class="min-w-0">
-                        <h1 class="summary-name text-break">{{ $record->first_name }} {{ $record->last_name }}</h1>
-                        <div class="summary-email text-break">{{ $record->email }}</div>
+                    <div class="summary-actions">
+                        <a href="{{ route('backoffice.user_account_management.show', $record->id) }}"
+                            class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-brand">
+                            <span class="btn-text">Update Account</span>
+                        </button>
                     </div>
                 </div>
-            </div>
-
-            <form method="POST" action="{{ route('backoffice.user_account_management.edit', $record->id) }}">
-                @csrf
 
                 <div class="table-responsive">
                     <table class="table detail-table form-table mb-0">
-                        <caption class="visually-hidden">Edit user account</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Field</th>
@@ -40,9 +44,9 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row"><label for="editEmail">Email Address</label></th>
+                                <th scope="row"><label for="email">Email Address</label></th>
                                 <td>
-                                    <input name="email" type="email" id="editEmail"
+                                    <input name="email" type="email" id="email"
                                         class="form-control @error('email') is-invalid @enderror"
                                         value="{{ old('email', $record->email) }}" autocomplete="email">
                                     @error('email')
@@ -52,9 +56,9 @@
                             </tr>
 
                             <tr>
-                                <th scope="row"><label for="createFirstname">First Name</label></th>
+                                <th scope="row"><label for="first_name">First Name</label></th>
                                 <td>
-                                    <input name="first_name" type="text" id="createFirstname"
+                                    <input name="first_name" type="text" id="first_name"
                                         class="form-control @error('first_name') is-invalid @enderror"
                                         value="{{ old('first_name', $record->first_name) }}" autocomplete="first_name">
                                     @error('first_name')
@@ -64,9 +68,9 @@
                             </tr>
 
                             <tr>
-                                <th scope="row"><label for="createLastname">Last Name</label></th>
+                                <th scope="row"><label for="last_name">Last Name</label></th>
                                 <td>
-                                    <input name="last_name" type="text" id="createLastname"
+                                    <input name="last_name" type="text" id="last_name"
                                         class="form-control @error('last_name') is-invalid @enderror"
                                         value="{{ old('last_name', $record->last_name) }}" autocomplete="last_name">
                                     @error('last_name')
@@ -76,54 +80,58 @@
                             </tr>
 
                             <tr>
-                                <th scope="row"><label for="editPassword">New Password</label></th>
+                                <th scope="row"><label for="domain">Domain Name</label></th>
                                 <td>
-                                    <div class="pass-wrap">
-                                        <input name="password" type="password" id="editPassword"
-                                            class="form-control @error('password') is-invalid @enderror"
-                                            autocomplete="new-password">
-                                        <button type="button" class="toggle-pass"
-                                            onclick="togglePassword('editPassword', this)"
-                                            aria-label="Toggle password visibility">
-                                            <i class="bi bi-eye" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                    @error('password')
+                                    <input name="domain" type="text" id="domain"
+                                        class="form-control @error('domain') is-invalid @enderror"
+                                        value="{{ old('domain', $record->domain) }}" autocomplete="domain">
+                                    @error('domain')
                                         <div class="field-error">{{ $message }}</div>
-                                    @else
-                                        <div class="field-hint">Leave blank to keep the current password.</div>
                                     @enderror
                                 </td>
                             </tr>
 
-                            <tr>
-                                <th scope="row"><label for="editPasswordConfirm">Confirm Password</label></th>
-                                <td>
-                                    <div class="pass-wrap">
-                                        <input name="password_confirmation" type="password" id="editPasswordConfirm"
-                                            class="form-control @error('password') is-invalid @enderror"
-                                            autocomplete="new-password">
-                                        <button type="button" class="toggle-pass"
-                                            onclick="togglePassword('editPasswordConfirm', this)"
-                                            aria-label="Toggle confirm password visibility">
-                                            <i class="bi bi-eye" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
-
-                <div class="form-footer">
-                    <a href="{{ route('backoffice.user_account_management.show', $record->id) }}"
-                        class="btn btn-outline-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-brand">
-                        <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
-                        <span class="btn-text">Update Account</span>
-                    </button>
-                </div>
             </form>
+        </div>
+
+        <div class="card detail-card mt-4">
+
+            <div class="summary py-2">
+                <div class="summary-user gap-2">
+                    <span class=" bi bi-shield-lock fs-5"></span>
+                    <div class="min-w-0">
+                        <h1 class="summary-name fs-5">Security</h1>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+                <table class="table detail-table form-table mb-0">
+                    <tbody>
+                        <tr>
+                            <th scope="row"><label class="fw-bold">Password</label>
+                                <div class="summary-email text-break">
+                                    {{ $record->password_changed_at ? 'Last changed ' . $record->password_changed_at->diffForHumans() : ' No password change recorded' }}
+                                </div>
+                            </th>
+
+                            <td class="text-end">
+                                <a href="{{ route('backoffice.user_account_management.password', $record->id) }}"
+                                    class="btn btn-brand">
+                                    <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                                    <span class="btn-text">Manage Password</span>
+                                </a>
+                            </td>
+                        </tr>
+
+
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </div>
@@ -132,7 +140,7 @@
 @section('page-styles')
     <style>
         .page {
-            max-width: 880px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -239,7 +247,7 @@
         .form-table .form-control {
             border-color: #c5d4d1;
             border-radius: .4rem;
-            max-width: 460px;
+            /* max-width: 460px; */
         }
 
         .form-table .form-control:focus {

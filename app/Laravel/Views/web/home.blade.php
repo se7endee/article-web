@@ -9,15 +9,21 @@
             <div class="row g-4">
                 <div class="col-12 col-lg-8">
                     <article>
-                        <a href="{{ route('web.article', $trending->id) }}" class="story-link">
+                        <a href="{{ request()->route('domain')
+                            ? route('domain.articles.show', ['domain' => $trending->user->domain, 'id' => $trending->id])
+                            : route('web.articles.show', $trending->id) }}"
+                            class="story-link">
                             <img src="{{ asset('assets/images/article-' . rand(1, 5) . '.jpg') }}" class="story-img wide"
                                 alt="">
                             <h1 class="headline headline-xl mb-2">{{ $trending->title }}</h1>
                         </a>
                         <p class="meta">By
-                            <strong>{{ $trending->user->first_name . ' ' . $trending->user->last_name }}</strong> &middot;
-                            {{ $trending->created_at->format('M j, Y') }} &middot; <i
-                                class="bi bi-eye-fill mx-1"></i><strong>{{ $trending->view }}</strong>
+                            <a
+                                @if ($trending->user->domain) href="{{ route('domain.about', $trending->user->domain) }}" @endif>
+                                <strong>{{ $trending->user->first_name }} {{ $trending->user->last_name }}</strong>
+                            </a>
+                            &middot; {{ $trending->created_at->format('M j, Y') }}
+                            &middot; <i class="bi bi-eye-fill mx-1"></i><strong>{{ $trending->view }}</strong>
                         </p>
                     </article>
                 </div>
@@ -27,12 +33,17 @@
                     <ul class="story-list">
                         @forelse ($latest as $record)
                             <li>
-                                <a href="{{ route('web.article', $record->id) }}"
+                                <a href="{{ request()->route('domain')
+                                    ? route('domain.articles.show', ['domain' => $record->user->domain, 'id' => $record->id])
+                                    : route('web.articles.show', $record->id) }}"
                                     class="story-link headline headline-sm d-block">
                                     {{ $record->title }}
                                 </a>
                                 <p class="meta">By
-                                    <strong><strong>{{ $record->user->first_name . ' ' . $record->user->last_name }}</strong></strong>
+                                    <a
+                                        @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
+                                        <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
+                                    </a>
                                     &middot;
                                     {{ $record->created_at->format('M j, Y') }} &middot; <i
                                         class="bi bi-eye-fill mx-1"></i><strong>{{ $record->view }}</strong>
@@ -54,13 +65,18 @@
                         <article>
                             <img src="{{ asset('assets/images/article-' . rand(1, 5) . '.jpg') }}" class="story-img"
                                 alt="">
-                            <a href="{{ route('web.article', $record->id) }}"
+                            <a href="{{ request()->route('domain')
+                                ? route('domain.articles.show', ['domain' => $record->user->domain, 'id' => $record->id])
+                                : route('web.articles.show', $record->id) }}"
                                 class="story-link headline headline-md d-block mb-1">
                                 {{ $record->title }}
                             </a>
                             <div class="d-flex justify-content-between">
                                 <p class="meta">By
-                                    <strong>{{ $record->user->first_name . ' ' . $record->user->last_name }}</strong>
+                                    <a
+                                        @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
+                                        <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
+                                    </a>
                                     &middot; <i class="bi bi-eye-fill mx-1"></i><strong>{{ $record->view }}</strong>
                                 </p>
                                 <p class="meta mx-3">{{ $record->created_at->format('M j, Y') }}</p>
@@ -84,12 +100,18 @@
                                     <img src="{{ asset('assets/images/article-' . rand(6, 10) . '.jpg') }}"
                                         class="story-img thumb" alt="">
                                     <div>
-                                        <a href="{{ route('web.article', $record->id) }}"
+                                        <a href="{{ request()->route('domain')
+                                            ? route('domain.articles.show', ['domain' => $record->user->domain, 'id' => $record->id])
+                                            : route('web.articles.show', $record->id) }}"
                                             class="story-link headline headline-sm d-block">
                                             {{ $record->title }}
                                         </a>
                                         <p class="meta">By
-                                            <strong>{{ $record->user->first_name . ' ' . $record->user->last_name }}</strong>
+                                            <a
+                                                @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
+                                                <strong>{{ $record->user->first_name }}
+                                                    {{ $record->user->last_name }}</strong>
+                                            </a>
                                             &middot;
                                             {{ $record->created_at->format('M j, Y') }} &middot; <i
                                                 class="bi bi-eye-fill mx-1"></i><strong>{{ $record->view }}</strong>
