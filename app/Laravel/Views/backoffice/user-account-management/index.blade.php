@@ -23,7 +23,7 @@
                     </div>
                 </div>
 
-                <a href="{{ route('backoffice.user_account_management.create') }}" class="btn btn-brand">
+                <a href="{{ route('backoffice.admin_account_management.create') }}" class="btn btn-brand">
                     <i class="bi bi-plus-lg" aria-hidden="true"></i>
                     <span>Create Account</span>
                 </a>

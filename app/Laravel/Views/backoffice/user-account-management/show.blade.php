@@ -90,12 +90,6 @@
                             <td class="text-break">{{ $record->last_name }}</td>
                         </tr>
                         <tr>
-                            <th scope="row">Domain Name</th>
-                            <td class="text-break">
-                                {{ $record->domain ?? '---' }}
-                            </td>
-                        </tr>
-                        <tr>
                             <th scope="row">Created</th>
                             <td>
                                 {{ $record->created_at?->format('M d, Y h:i A') ?? '—' }}

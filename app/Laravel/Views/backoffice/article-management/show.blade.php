@@ -6,7 +6,10 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-3 fs-6">
                 <li class="breadcrumb-item"><a class="text-reset" href="{{ route('backoffice.dashboard') }}">Dashboard</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Profile</li>
+                <li class="breadcrumb-item"><a class="text-reset"
+                        href="{{ route('backoffice.article_management.index') }}">Article
+                        Management</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Show</li>
             </ol>
         </nav>
 
@@ -15,61 +18,57 @@
             <div class="summary">
                 <div class="summary-user">
                     <span class="avatar" aria-hidden="true">
-                        {{ mb_strtoupper(mb_substr($record->username, 0, 1)) }}
+                        {{ mb_strtoupper(mb_substr($record->user->first_name, 0, 1)) . mb_strtoupper(mb_substr($record->user->last_name, 0, 1)) }}
                     </span>
                     <div class="min-w-0">
-                        <h1 class="summary-name text-break">{{ $record->username }}</h1>
-                        <div class="summary-email text-break">{{ $record->email }}</div>
+                        <h1 class="summary-name text-break">{{ $record->title }}</h1>
+                        <div class="sub text-break m-0"> By
+                            {{ $record->user->first_name . ' ' . $record->user->last_name }} &middot;
+                            {{ $record->created_at->diffForHumans() }} &middot;
+                            <i class="bi bi-eye-fill mx-1"></i>{{ $record->view }}
+                        </div>
                     </div>
                 </div>
 
                 <div class="summary-actions">
-                    <a href="{{ route('backoffice.admin_account_management.index') }}" class="btn btn-outline-secondary">Go
+                    <a href="{{ route('backoffice.article_management.index') }}" class="btn btn-outline-secondary">Go
                         Back</a>
-                    <a href="{{ route('backoffice.profile_management.edit') }}" class="btn btn-brand">Edit
-                        Profile</a>
+                    <div class="dropdown">
+                        <button type="button" class="btn-ellipsis btn btn-brand" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end action-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{{ route('backoffice.user_account_management.edit', $record->id) }}">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Feature this Article
+                                </a>
+                            </li>
+                            <li>
+                                <button class="dropdown-item" type="button" data-bs-toggle="modal"
+                                    data-bs-target="#confirmationModal">
+                                    <i class="bi {{ $record->trashed() ? 'bi-check-circle text-success' : 'bi-ban text-danger' }}"
+                                        aria-hidden="true"></i>
+                                    {{ $record->trashed() ? 'Archive Article' : 'Unarchive Article' }}
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
             <div class="table-responsive">
                 <table class="table detail-table mb-0">
-                    <thead>
-                        <tr>
-                            <th scope="col">Field</th>
-                            <th scope="col">Details</th>
-                        </tr>
-                    </thead>
+                    <caption class="visually-hidden">Article details</caption>
                     <tbody>
                         <tr>
-                            <th scope="row">Account ID</th>
-                            <td>{{ $record->id }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Username</th>
-                            <td class="text-break">{{ $record->username }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Email Address</th>
-                            <td class="text-break">
-                                {{ $record->email }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Created</th>
-                            <td>
-                                {{ $record->created_at?->format('M d, Y h:i A') ?? '—' }}
-                                @if ($record->created_at)
-                                    <div class="sub">{{ $record->created_at->diffForHumans() }}</div>
-                                @endif
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Last Updated</th>
-                            <td>
-                                {{ $record->updated_at?->format('M d, Y h:i A') ?? '—' }}
-                                @if ($record->updated_at)
-                                    <div class="sub">{{ $record->updated_at->diffForHumans() }}</div>
-                                @endif
+                            <td class="text-break article-body">
+                                <figure class="article-figure">
+                                    <img src="{{ $record->image_url }}" class="story-img" alt="{{ $record->title }}">
+                                </figure>
+                                {!! $record->content !!}
                             </td>
                         </tr>
                     </tbody>
@@ -99,6 +98,31 @@
 
         .back-link:hover {
             color: #0f766e;
+        }
+
+        .article-figure {
+            margin: 0 0 1.25rem;
+            border-radius: .5rem;
+            overflow: hidden;
+            background: #f3f7f6;
+        }
+
+        .story-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 420px;
+            object-fit: cover;
+        }
+
+        .article-body img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .article-body iframe,
+        .article-body video {
+            max-width: 100%;
         }
 
         .detail-card {

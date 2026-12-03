@@ -45,10 +45,6 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row">Account ID</th>
-                            <td>{{ $record->id }}</td>
-                        </tr>
-                        <tr>
                             <th scope="row">Username</th>
                             <td class="text-break">{{ $record->username }}</td>
                         </tr>

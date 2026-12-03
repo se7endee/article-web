@@ -1,33 +1,38 @@
 @extends('backoffice._layout.main')
 
 @section('content')
-    <div class="page">
+    <div class="detail-page">
 
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-3 fs-6">
                 <li class="breadcrumb-item"><a class="text-reset" href="{{ route('backoffice.dashboard') }}">Dashboard</a></li>
                 <li class="breadcrumb-item"><a class="text-reset"
-                        href="{{ route('backoffice.profile_management.show') }}">Profile</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Edit</li>
+                        href="{{ route('backoffice.admin_account_management.index') }}">Admin Accounts</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Create</li>
             </ol>
         </nav>
 
         <div class="card detail-card">
+            <form method="POST" action="">
+                @csrf
+                <div class="summary">
+                    <div class="summary-user">
+                        <span class="avatar" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+                        <div class="min-w-0">
+                            <h1 class="summary-name">Create Admin Account</h1>
+                            <div class="summary-email">Add a new admin.</div>
+                        </div>
+                    </div>
 
-            <div class="summary">
-                <div class="summary-user">
-                    <span class="avatar" aria-hidden="true">
-                        {{ mb_strtoupper(mb_substr($record->username, 0, 1)) }}
-                    </span>
-                    <div class="min-w-0">
-                        <h1 class="summary-name text-break">{{ $record->username }}</h1>
-                        <div class="summary-email text-break">{{ $record->email }}</div>
+                    <div class="summary-actions">
+                        <a href="{{ route('backoffice.admin_account_management.index') }}"
+                            class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-brand">
+                            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                            <span class="btn-text">Create Account</span>
+                        </button>
                     </div>
                 </div>
-            </div>
-
-            <form method="POST" action="{{ route('backoffice.profile_management.') }}">
-                @csrf
 
                 <div class="table-responsive">
                     <table class="table detail-table form-table mb-0">
@@ -38,12 +43,24 @@
                             </tr>
                         </thead>
                         <tbody>
+
                             <tr>
-                                <th scope="row"><label for="editEmail">Email Address</label></th>
+                                <th scope="row"><label for="username">Username</label></th>
                                 <td>
-                                    <input name="email" type="email" id="editEmail"
+                                    <input name="username" type="text" id="username"
+                                        class="form-control @error('username') is-invalid @enderror"
+                                        value="{{ old('username') }}" autocomplete="username">
+                                    @error('username')
+                                        <div class="field-error">{{ $message }}</div>
+                                    @enderror
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="email">Email Address</label></th>
+                                <td>
+                                    <input name="email" type="email" id="email"
                                         class="form-control @error('email') is-invalid @enderror"
-                                        value="{{ old('email', $record->email) }}" autocomplete="email" required>
+                                        value="{{ old('email') }}" autocomplete="email">
                                     @error('email')
                                         <div class="field-error">{{ $message }}</div>
                                     @enderror
@@ -51,65 +68,45 @@
                             </tr>
 
                             <tr>
-                                <th scope="row"><label for="editUsername">Username</label></th>
-                                <td>
-                                    <input name="username" type="text" id="editUsername"
-                                        class="form-control @error('username') is-invalid @enderror"
-                                        value="{{ old('username', $record->username) }}" autocomplete="username" required>
-                                    @error('username')
-                                        <div class="field-error">{{ $message }}</div>
-                                    @enderror
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <th scope="row"><label for="editPassword">New Password</label></th>
+                                <th scope="row"><label for="password">Password</label></th>
                                 <td>
                                     <div class="pass-wrap">
-                                        <input name="password" type="password" id="editPassword"
+                                        <input name="password" type="password" id="password"
                                             class="form-control @error('password') is-invalid @enderror"
                                             autocomplete="new-password">
                                         <button type="button" class="toggle-pass"
-                                            onclick="togglePassword('editPassword', this)"
+                                            onclick="togglePassword('password', this)"
                                             aria-label="Toggle password visibility">
                                             <i class="bi bi-eye" aria-hidden="true"></i>
                                         </button>
                                     </div>
                                     @error('password')
                                         <div class="field-error">{{ $message }}</div>
-                                    @else
-                                        <div class="field-hint">Leave blank to keep the current password.</div>
                                     @enderror
                                 </td>
                             </tr>
 
                             <tr>
-                                <th scope="row"><label for="editPasswordConfirm">Confirm Password</label></th>
+                                <th scope="row"><label for="password_confirmation">Confirm Password</label></th>
                                 <td>
                                     <div class="pass-wrap">
-                                        <input name="password_confirmation" type="password" id="editPasswordConfirm"
+                                        <input name="password_confirmation" type="password" id="password_confirmation"
                                             class="form-control @error('password') is-invalid @enderror"
                                             autocomplete="new-password">
                                         <button type="button" class="toggle-pass"
-                                            onclick="togglePassword('editPasswordConfirm', this)"
+                                            onclick="togglePassword('password_confirmation', this)"
                                             aria-label="Toggle confirm password visibility">
                                             <i class="bi bi-eye" aria-hidden="true"></i>
                                         </button>
                                     </div>
                                 </td>
                             </tr>
+
                         </tbody>
                     </table>
                 </div>
 
-                <div class="form-footer">
-                    <a href="{{ route('backoffice.profile_management.show') }}"
-                        class="btn btn-outline-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-brand">
-                        <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
-                        <span class="btn-text">Update Profile</span>
-                    </button>
-                </div>
+                <div class="form-footer"></div>
             </form>
         </div>
 
@@ -118,8 +115,8 @@
 
 @section('page-styles')
     <style>
-        .page {
-            max-width: 880px;
+        .detail-page {
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -282,12 +279,6 @@
             font-weight: 600;
         }
 
-        .field-hint {
-            margin-top: .35rem;
-            color: var(--ink-muted);
-            font-size: .82rem;
-        }
-
         .form-footer {
             display: flex;
             justify-content: flex-end;
@@ -385,7 +376,4 @@
             }
         }
     </style>
-@endsection
-
-@section('page-scripts')
 @endsection

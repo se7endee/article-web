@@ -191,7 +191,6 @@
             gap: .6rem;
         }
 
-        /* ---------- table ---------- */
         .detail-table {
             --bs-table-bg: transparent;
         }
@@ -226,7 +225,6 @@
             white-space: nowrap;
         }
 
-        /* label fills the cell so its text lines up with the input */
         .form-table tbody th label {
             display: block;
             padding-top: .4rem;
@@ -234,7 +232,6 @@
             font-weight: inherit;
         }
 
-        /* ---------- form controls ---------- */
         .form-table .form-control {
             border-color: #c5d4d1;
             border-radius: .4rem;
@@ -294,7 +291,6 @@
             font-weight: 600;
         }
 
-        /* ---------- footer ---------- */
         .form-footer {
             display: flex;
             justify-content: flex-end;
@@ -304,7 +300,6 @@
             border-top: 1px solid #d3dfdd;
         }
 
-        /* ---------- buttons ---------- */
         .btn-brand {
             background: #0f766e;
             border-color: #0f766e;

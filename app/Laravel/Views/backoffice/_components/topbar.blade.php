@@ -35,7 +35,7 @@
                 </li>
                 <li>
                     <a class="dropdown-item d-flex align-items-center gap-2"
-                        href="{{ route('backoffice.profile_management.show') }}">
+                        href="{{ route('backoffice.admin_account_management.show', auth('admin')->user()->id) }}">
                         <i class="bi bi-person-circle"></i> Profile
                     </a>
                 </li>

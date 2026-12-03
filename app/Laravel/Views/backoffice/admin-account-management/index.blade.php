@@ -22,6 +22,11 @@
                         <div class="summary-email">Manage account who have access to the website as an admin.</div>
                     </div>
                 </div>
+
+                <a href="{{ route('backoffice.admin_account_management.create') }}" class="btn btn-brand">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    <span>Create Account</span>
+                </a>
             </div>
 
             <div class="table-responsive">

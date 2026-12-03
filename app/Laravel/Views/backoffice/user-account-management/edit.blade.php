@@ -78,19 +78,6 @@
                                     @enderror
                                 </td>
                             </tr>
-
-                            <tr>
-                                <th scope="row"><label for="domain">Domain Name</label></th>
-                                <td>
-                                    <input name="domain" type="text" id="domain"
-                                        class="form-control @error('domain') is-invalid @enderror"
-                                        value="{{ old('domain', $record->domain) }}" autocomplete="domain">
-                                    @error('domain')
-                                        <div class="field-error">{{ $message }}</div>
-                                    @enderror
-                                </td>
-                            </tr>
-
                         </tbody>
                     </table>
                 </div>
