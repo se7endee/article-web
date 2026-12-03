@@ -3,9 +3,9 @@
 namespace App\Laravel\Controllers\Portal;
 
 use App\Laravel\Models\User;
+use App\Laravel\Requests\Backoffice\UserAccountStoreRequest;
 use App\Laravel\Requests\PageRequest;
 use App\Laravel\Requests\Portal\AuthenticateRequest;
-use App\Laravel\Requests\Portal\UserAccountStoreRequest;
 use Illuminate\Support\Facades\DB;
 
 class AuthenticationController extends Controller
@@ -21,9 +21,6 @@ class AuthenticationController extends Controller
     public function authenticate(AuthenticateRequest $request)
     {
         $credentials = $request->only('email', 'password');
-
-
-        // dd($credentials);
 
         if (!auth('web')->attempt($credentials)) {
             session()->flash('notification-status', 'danger');

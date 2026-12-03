@@ -31,8 +31,7 @@ class Article extends Model
         'user_id',
         'title',
         'content',
-        'author_name',
-        'status',
+        'image',
     ];
 
     /**
@@ -53,8 +52,39 @@ class Article extends Model
     //     return str_replace(env("AWS_S3_URL"),env("AWS_S3_CDN"),$value);
     // }
 
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'featured_until' => 'datetime',
+        ];
+    }
+
     public function user()
     {
         return $this->belongsTo('App\Laravel\Models\User', 'user_id', 'id');
+    }
+
+    public function getImageUrlAttribute(): string
+    {
+        if (!empty($this->filename)) {
+            if (($this->source ?? 'file') === 'file' && !empty($this->path)) {
+                return asset($this->path . '/resized/' . $this->filename);
+            }
+
+            if (!empty($this->directory)) {
+                return rtrim($this->directory, '/') . '/resized/' . $this->filename;
+            }
+        }
+
+        if (!empty($this->image)) {
+            return asset($this->image);
+        }
+
+        return asset('assets/images/article-' . rand(1, 5) . '.jpg');
     }
 }
