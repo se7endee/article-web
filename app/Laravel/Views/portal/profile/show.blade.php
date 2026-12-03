@@ -6,6 +6,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-3">
                 <li class="breadcrumb-item"><a href="{{ route('portal.dashboard') }}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('portal.dashboard') }}">Settings</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Profile</li>
             </ol>
         </nav>
@@ -20,58 +21,86 @@
                     <p class="page-sub text-break">{{ $record->email }}</p>
                 </div>
             </div>
-
-            <div class="page-actions">
-                <a href="{{ route('portal.dashboard') }}" class="btn-outline-ink">Go Back</a>
-                <a href="{{ route('portal.profile_management.edit') }}" class="btn-primary-ink">Edit
-                    account</a>
-            </div>
         </header>
 
-        <div>
-            <div>
-                <div class="block-head">
-                    <h2 class="block-title">Account details</h2>
-                </div>
+        <div class="d-flex">
+            <div class="col-2">
+                <nav class="side-nav" aria-label="Account sections">
+                    <a href=" "
+                        class="side-link {{ request()->routeIs('portal.profile_management.show') ? 'active' : '' }}"
+                        @if (request()->routeIs('portal.profile_management.show')) aria-current="page" @endif>
+                        <i class="bi bi-person-circle"></i> Profile
+                    </a>
 
-                <dl class="detail-list">
-                    <div class="detail-row">
-                        <dt>Account ID</dt>
-                        <dd>{{ $record->id }}</dd>
+                    <a href=" "
+                        class="side-link {{ request()->routeIs('portal.profile_management.domain') ? 'active' : '' }}">
+                        <i class="bi bi-globe2"></i> Domain
+                    </a>
+
+                    <a href=" "
+                        class="side-link {{ request()->routeIs('portal.profile_management.security') ? 'active' : '' }}">
+                        <i class="bi bi-shield-lock"></i> Security
+                    </a>
+                </nav>
+            </div>
+
+            <div class="col-10 ps-4">
+
+                <form method="POST" action="">
+                    @csrf
+                    <div class="block-head mb-0">
+                        <h2 class="block-title text-muted text-uppercase">Update profile details</h2>
                     </div>
-                    <div class="detail-row">
-                        <dt>First Name</dt>
-                        <dd class="text-break">{{ $record->first_name }}</dd>
+                    <div class="form-list">
+                        <div class="form-row-ink">
+                            <label for="editEmail" class="form-label-ink">Email address</label>
+                            <div class="form-field">
+                                <input name="email" type="email" id="editEmail"
+                                    class="form-control field-control @error('email') is-invalid @enderror"
+                                    value="{{ old('email', $record->email) }}" autocomplete="email" required>
+                                @error('email')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="form-row-ink">
+                            <label for="editFirstname" class="form-label-ink">First Name</label>
+                            <div class="form-field">
+                                <input name="first_name" type="text" id="editFirstname"
+                                    class="form-control field-control @error('first_name') is-invalid @enderror"
+                                    value="{{ old('first_name', $record->first_name) }}" autocomplete="first_name"
+                                    required>
+                                @error('first_name')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="form-row-ink">
+                            <label for="editLastname" class="form-label-ink">Last Name</label>
+                            <div class="form-field">
+                                <input name="last_name" type="text" id="editLastname"
+                                    class="form-control field-control @error('last_name') is-invalid @enderror"
+                                    value="{{ old('last_name', $record->last_name) }}" autocomplete="last_name" required>
+                                @error('last_name')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
                     </div>
-                    <div class="detail-row">
-                        <dt>Last Name</dt>
-                        <dd class="text-break">{{ $record->last_name }}</dd>
+                    <div class="form-footer">
+                        <a href="{{ route('portal.profile_management.show') }}" class="btn-outline-ink">Cancel</a>
+                        <button type="submit" class="btn-primary-ink">
+                            <span class="spinner-border spinner-border-sm d-none me-1" role="status"
+                                aria-hidden="true"></span>
+                            <span class="btn-text">Update profile</span>
+                        </button>
                     </div>
-                    <div class="detail-row">
-                        <dt>Email address</dt>
-                        <dd class="text-break">{{ $record->email }}</dd>
-                    </div>
-                    <div class="detail-row">
-                        <dt>Created</dt>
-                        <dd>
-                            {{ $record->created_at?->format('M d, Y h:i A') ?? '—' }}
-                            @if ($record->created_at)
-                                <div class="sub">{{ $record->created_at->diffForHumans() }}</div>
-                            @endif
-                        </dd>
-                    </div>
-                    <div class="detail-row">
-                        <dt>Last updated</dt>
-                        <dd>
-                            {{ $record->updated_at?->format('M d, Y h:i A') ?? '—' }}
-                            @if ($record->updated_at)
-                                <div class="sub">{{ $record->updated_at->diffForHumans() }}</div>
-                            @endif
-                        </dd>
-                    </div>
-                </dl>
+                </form>
             </div>
         </div>
+
 
     </div>
 @endsection
@@ -89,7 +118,7 @@
             --panel: #20251f;
             --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-            max-width: 960px;
+            max-width: 2000px;
             margin: 0 auto;
             color: var(--ink);
         }
@@ -284,6 +313,152 @@
                 flex-basis: 48px;
                 font-size: 1.3rem;
             }
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .6rem .9rem;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--ink);
+            font-size: .875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background .15s ease, border-color .15s ease, color .15s ease;
+        }
+
+        .side-link:hover,
+        .side-link:focus-visible {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        .side-link.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        @media (max-width: 767.98px) {
+            .side-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        .form-row-ink {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .form-label-ink {
+            margin: 0;
+            padding-top: .7rem;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        .form-field {
+            min-width: 0;
+        }
+
+        .field-control {
+            /* max-width: 460px; */
+            border: 1px solid #c9c3b6;
+            border-radius: 3px;
+            background: #fff;
+            padding: .65rem .8rem;
+            font-size: .95rem;
+            color: var(--ink);
+        }
+
+        .field-control:focus {
+            border-color: var(--ink);
+            box-shadow: 0 0 0 3px rgba(28, 27, 25, .1);
+            background: #fff;
+        }
+
+        .field-control.is-invalid {
+            border-color: var(--accent);
+            background-image: none;
+        }
+
+        .field-control.is-invalid:focus {
+            box-shadow: 0 0 0 3px rgba(155, 47, 29, .15);
+        }
+
+        .field-error {
+            margin-top: .4rem;
+            color: var(--accent);
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .field-hint {
+            margin-top: .4rem;
+            color: var(--ink-soft);
+            font-size: .82rem;
+        }
+
+        .pass-wrap {
+            position: relative;
+            max-width: 460px;
+        }
+
+        .pass-wrap .field-control {
+            padding-right: 2.8rem;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            top: 50%;
+            right: .35rem;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--ink-soft);
+        }
+
+        .toggle-pass:hover,
+        .toggle-pass:focus-visible {
+            background: #efebe2;
+            color: var(--ink);
+            outline: 0;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: .6rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--ink);
+        }
+
+        .btn-primary-ink:disabled {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+            opacity: .7;
         }
     </style>
 @endsection

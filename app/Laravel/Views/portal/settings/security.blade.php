@@ -356,7 +356,6 @@
             }
         }
 
-        /* ---------- Form styles (from the edit page) ---------- */
         .form-row-ink {
             display: grid;
             grid-template-columns: 200px 1fr;
@@ -416,7 +415,6 @@
             font-size: .80rem;
         }
 
-        /* Password fields (only needed if you add them to this page) */
         .pass-wrap {
             position: relative;
             max-width: 460px;
@@ -449,7 +447,6 @@
             outline: 0;
         }
 
-        /* Footer with Cancel / Save buttons */
         .form-footer {
             display: flex;
             justify-content: flex-end;
