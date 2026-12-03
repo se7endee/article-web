@@ -16,8 +16,16 @@ return new class extends Migration
             $table->bigInteger('user_id')->nullable()->index();
             $table->string('title')->nullable();
             $table->longText('content')->nullable();
-            $table->string('status')->nullable();
+            // $table->string('image')->nullable();
             $table->integer('view')->default(0);
+            $table->timestamp('featured_until')->nullable();
+
+
+            $table->text('directory')->nullable();
+            $table->text('path')->nullable();
+            $table->string('filename')->nullable();
+            $table->string('source')->default("file")->nullable();
+
             $table->timestamps();
             $table->softDeletes();
         });

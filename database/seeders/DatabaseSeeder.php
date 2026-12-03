@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Laravel\Models\Admin;
 use App\Laravel\Models\Article;
+use App\Laravel\Models\Page;
 use App\Laravel\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -16,19 +17,56 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Admin::create([
+            'username' => 'ADMIN',
+            'email' => 'admin@gmail.com',
+            'password' => bcrypt('password'),
+        ]);
 
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $home = ['Lorem Ipsum', 'Top Stories', 'Statistics', 'Latest', 'Newsletter'];
+        foreach ($home as $position => $title) {
+            Page::create([
+                'title' => $title,
+                'page_type' => 'home',
+                'position' => $position,
+            ]);
+        }
+
+        $about = ['About Us', 'Our Mission', 'Our Vission'];
+        foreach ($about as $position => $title) {
+            $position++;
+            Page::create([
+                'title' => $title,
+                'content' => 'Modi animi et harum modi qui omnis aut sit. Neque delectus quod placeat doloribus ipsa temporibus delectus sunt. Assumenda ex omnis fuga dolorem.',
+                'page_type' => 'about',
+                'position' => $position,
+            ]);
+        }
+
+        for ($i = 1; $i <= 3; $i++) {
+            Page::create([
+                'title' => $i . ' Lorem ipsum dolor sit, amet consectetur adipisicing elit?',
+                'content' => 'Modi animi et harum modi qui omnis aut sit. Neque delectus quod placeat doloribus ipsa temporibus delectus sunt. Assumenda ex omnis fuga dolorem.',
+                'page_type' => 'faq',
+                'position' => $i,
+            ]);
+        }
+
+        $contact = [
+            ['title' => 'Contact Us',     'content' => 'Have a tip, a correction or a question? Write to us and we\'ll get back to you.'],
+            ['title' => 'Email Address',  'content' => 'lorem@ipsum.com'],
+            ['title' => 'Address',        'content' => '123 Lorem Street Ipsum City'],
+        ];
+        foreach ($contact as $index => $item) {
+            Page::create([
+                'title'     => $item['title'],
+                'content'   => $item['content'],
+                'page_type' => 'contact',
+                'position'  => $index + 1,
+            ]);
+        }
 
         for ($i = 1; $i <= 15; $i++) {
-            Admin::create([
-                'username' => 'ADMIN' . $i,
-                'email' => 'admin' . $i . '@gmail.com',
-                'password' => bcrypt('password'),
-            ]);
 
             $user = User::create([
                 'first_name' => fake()->firstName(),
@@ -47,6 +85,7 @@ class DatabaseSeeder extends Seeder
                         ->map(fn($p) => '<p>' . $p . '</p>')
                         ->implode("\n"),
                     'view'       => fake()->numberBetween(100, 1000),
+                    'featured_until' => rand(0, 1) ? now()->addDays(rand(1, 60)) : null,
                     'created_at' => $createdAt,
                     'updated_at' => $createdAt,
                 ]);
