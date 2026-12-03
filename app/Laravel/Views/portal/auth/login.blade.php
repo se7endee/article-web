@@ -238,9 +238,9 @@
                         <button class="btn btn-submit w-100" type="submit">Log in</button>
                     </form>
 
-                    <p class="auth-foot mb-0">
+                    {{-- <p class="auth-foot mb-0">
                         Don't have an account? <a href="{{ route('portal.auth.register') }}">Register Here.</a>
-                    </p>
+                    </p> --}}
                 </div>
             </section>
 

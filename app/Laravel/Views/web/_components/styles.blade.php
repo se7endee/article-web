@@ -78,6 +78,62 @@
         padding: 2.5rem 0 2.25rem;
     }
 
+    .stats {
+        margin: 6rem 0 6rem;
+        padding: 1.75rem 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .stat {
+        padding: .25rem 1rem;
+        text-align: center;
+        border-left: 1px solid var(--rule);
+    }
+
+    .stat:first-child {
+        border-left: 0;
+    }
+
+    .stat-number {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(2.4rem, 5vw, 3.4rem);
+        line-height: 1.1;
+        letter-spacing: -.02em;
+        color: var(--ink);
+    }
+
+    .stat-label {
+        margin-top: .35rem;
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+
+    @media (max-width: 575px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .stat {
+            padding: 1rem 0;
+            border-left: 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .stat:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+    }
+
     .nameplate {
         font-family: "Anton";
         font-weight: 500;

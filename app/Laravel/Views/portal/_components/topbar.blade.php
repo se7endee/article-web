@@ -9,11 +9,6 @@
     </div>
 
     <div class="d-flex align-items-center gap-1 gap-sm-2">
-        @if (!auth()->user()->domain)
-            <a href="{{ route('portal.settings.domain') }}"
-                class="btn-primary-ink-danger px-3 py-2 d-none d-lg-block ">Set up my domain</a>
-        @endif
-
         <div class="dropdown">
             <button type="button" class="profile-toggle btn p-0 border-0 bg-transparent" id="userDropdown"
                 data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open user menu">
@@ -40,15 +35,6 @@
                         <i class="bi bi-gear-wide-connected"></i> Settings
                     </a>
                 </li>
-                @if (auth()->user()->domain)
-                    <li>
-                        <a class="dropdown-item d-flex align-items-center gap-2"
-                            href="{{ route('domain.home', auth()->user()->domain) }}" target="_blank">
-                            <i class="bi bi-eye-fill"></i> Preview My Website
-                        </a>
-                    </li>
-                @endif
-
                 <li>
                     <hr class="dropdown-divider">
                 </li>
