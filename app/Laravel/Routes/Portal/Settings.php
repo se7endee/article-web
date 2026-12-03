@@ -14,9 +14,6 @@ Route::group([
     Route::get('profile', ['as' => 'profile', 'uses' => 'ProfileController@edit']);
     Route::post('profile', ['uses' => 'ProfileController@update']);
 
-    Route::get('domain', ['as' => 'domain', 'uses' => 'DomainController@edit']);
-    Route::post('domain', ['uses' => 'DomainController@update']);
-
     Route::get('security', ['as' => 'security', 'uses' => 'SecurityController@edit']);
     Route::post('security', ['uses' => 'SecurityController@update']);
 });
