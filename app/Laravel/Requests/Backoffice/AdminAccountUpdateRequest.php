@@ -24,7 +24,6 @@ class AdminAccountUpdateRequest extends FormRequest
                 'email',
                 Rule::unique('admins', 'email')->ignore($id),
             ],
-            'password' => 'nullable|string|min:8|confirmed',
         ];
         return $rules;
     }
@@ -38,8 +37,6 @@ class AdminAccountUpdateRequest extends FormRequest
             'email.required' => 'Email address is required.',
             'email.email' => 'Please provide a valid email address.',
             'email.unique' => 'This email address is already registered.',
-            'password.min' => 'Password must be at least 8 characters long.',
-            'password.confirmed' => 'Password confirmation does not match.',
         ];
     }
 }

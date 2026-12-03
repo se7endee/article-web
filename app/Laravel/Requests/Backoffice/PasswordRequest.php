@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Override;
 
-class UserPasswordRequest extends FormRequest
+class PasswordRequest extends FormRequest
 {
 
     public function rules()
