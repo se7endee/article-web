@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
 
-class Admin extends Authenticatable
+class Admin extends Authenticatable implements JWTSubject
 {
     use SoftDeletes;
     /**
@@ -47,6 +47,37 @@ class Admin extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    /**
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     *
+     * @return array
+     */
+    public function getJWTCustomClaims()
+    {
+        return [
+            'iss' => env('JWT_ISSUER'),
+            'guard' => 'admin',
+        ];
+    }
+
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'password_changed_at' => 'datetime',
+        ];
+    }
 
 
     /**
