@@ -16,8 +16,5 @@ Route::group([
 
     Route::get('articles', ['as' => 'articles', 'uses' => 'ArticlesController']);
 
-    Route::get('articles/featured', ['as' => 'featured', 'uses' => 'FeaturedController']);
-    Route::get('articles/trending', ['as' => 'trending', 'uses' => 'TrendingController']);
-
     Route::get('articles/{id}', ['as' => 'articles.show', 'uses' => 'ArticleController']);
 });

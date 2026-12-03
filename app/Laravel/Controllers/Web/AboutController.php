@@ -17,25 +17,19 @@ class AboutController extends Controller
                 sed assumenda molestiae illum aliquam.";
     }
 
-    public function __invoke(PageRequest $request, $domain = null)
+    public function __invoke(PageRequest $request)
     {
         $this->data['page_title'] = "About Us Page";
 
-        if ($domain) {
-            $user = User::where('domain', $domain)->firstOrFail();
-            $this->data['about_us'] = Page::where('page_type', 'about_us')
-                ->where('user_id', $user->id)
-                ->first();
-            $this->data['records']['about'] = Page::where('page_type', 'about_us')
-                ->where('user_id', $user->id)
-                ->when($this->data['about_us'], fn($query) => $query->whereNot('id', $this->data['about_us']->id))
-                ->get();
-            $this->data['records']['faq'] = Page::where('page_type', 'faq')
-                ->where('user_id', $user->id)
-                ->get();
 
-            return view('web.about', $this->data);
-        }
+        $this->data['records'] = Page::where('page_type', 'about')
+            ->orderBy('position')
+            ->get();
+
+        $this->data['faq'] = Page::where('page_type', 'faq')
+            ->orderBy('position')
+            ->get();
+
         return view('web.about', $this->data);
     }
 }

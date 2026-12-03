@@ -21,35 +21,23 @@ class ContactController extends Controller
                 sed assumenda molestiae illum aliquam.";
     }
 
-    public function index(PageRequest $request, $domain = null)
+    public function index(PageRequest $request)
     {
         $this->data['page_title'] = "Contact Us Page";
 
-        if ($domain) {
-            $user = User::where('domain', $domain)->firstOrFail();
-            $this->data['user'] = $user->email;
-            $this->data['contact_us'] = Page::where('page_type', 'contact_us')
-                ->where('user_id', $user->id)
-                ->first();
-            $this->data['records']['contact'] = Page::where('page_type', 'contact_us')
-                ->where('user_id',  $user->id)
-                ->when($this->data['contact_us'], fn($query) => $query->whereNot('id', $this->data['contact_us']->id))
-                ->get();
-
-            return view('web.contact', $this->data);
-        }
+        $this->data['records'] = Page::where('page_type', 'contact')
+            ->orderBy('position')
+            ->get();
 
         return view('web.contact', $this->data);
     }
 
-    public function store(MessageRequest $request, $domain = null)
+    public function store(MessageRequest $request)
     {
-        $user = ($domain ?  User::where('domain', $domain)->firstOrFail() : null);
         DB::beginTransaction();
 
         try {
             $message = new Message();
-            $message->user_id = $user->id ?? null;
             $message->name = $request->input('name');
             $message->email = $request->input('email');
             $message->topic = $request->input('topic');

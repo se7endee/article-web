@@ -9,8 +9,7 @@
 
                     <p class="meta pb-3 mb-3 border-bottom">
                         By
-                        <a
-                            @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
+                        <a>
                             <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
                         </a>
                         &middot;
@@ -19,8 +18,7 @@
                     </p>
 
                     <figure class="mb-4">
-                        <img src="{{ asset('assets/images/article-' . rand(1, 5) . '.jpg') }}" class="story-img wide mb-0"
-                            alt="">
+                        <img src="{{ $record->image_url }}" class="story-img wide mb-0" alt="">
                         <figcaption>{{ $record->title ?? $title_test }}</figcaption>
                     </figure>
 
@@ -43,8 +41,7 @@
                                     {{ $record->title ?? $title_test }}
                                 </a>
                                 <p class="meta">By
-                                    <a
-                                        @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
+                                    <a>
                                         <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
                                     </a>
                                     &middot; {{ $record->created_at->format('M j, Y') }} &middot; <i
@@ -60,7 +57,7 @@
                 <ul class="story-list mb-3">
                     @forelse ($featured as $record)
                         <li>
-                            <img src="{{ asset('assets/images/article-' . rand(6, 10) . '.jpg') }}" class="story-img"
+                            <img src="{{ $record->image_url }}" class="story-img"
                                 alt="">
                             <a href="{{ request()->route('domain')
                                 ? route('domain.articles.show', ['domain' => $record->user->domain, 'id' => $record->id])
@@ -70,8 +67,7 @@
                             </a>
                             <div class="d-flex justify-content-between">
                                 <p class="meta">By
-                                    <a
-                                        @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
+                                    <a>
                                         <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
                                     </a>
                                     &middot;

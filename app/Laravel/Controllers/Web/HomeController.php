@@ -17,55 +17,35 @@ class HomeController extends Controller
                 sed assumenda molestiae illum aliquam.";
     }
 
-    public function __invoke(PageRequest $request, $domain = null)
+    public function __invoke(PageRequest $request)
     {
         $this->data['page_title'] = "Home Page";
 
-        if ($domain) {
-            $user = User::where('domain', $domain)->firstOrFail();
-            $this->data['trending'] = Article::with('user')
-                ->where('user_id', $user->id)
-                ->orderByDesc('view')
-                ->first();
-            $this->data['trendings'] = Article::with('user')
-                ->where('user_id', $user->id)
-                ->orderByDesc('view')
-                ->when($this->data['trending'], fn($query) => $query->whereNot('id', $this->data['trending']->id))
-                ->limit(6)
-                ->get();
-            $this->data['latest'] = Article::with('user')
-                ->where('user_id', $user->id)
-                ->orderByDesc('created_at')
-                ->limit(6)
-                ->get();
-            $this->data['more'] = Article::with('user')
-                ->where('user_id', $user->id)
-                ->inRandomOrder()
-                ->limit(6)
-                ->get();
-            return view('web.home', $this->data);
-        }
-
+        $this->data['sections'] = Page::where('page_type', 'home')
+            ->where('position', '>', 0)
+            ->orderBy('position')
+            ->get();
 
         $this->data['trending'] = Article::with('user')
             ->orderByDesc('view')
             ->first();
+
+        $this->data['featured'] = Article::with('user')
+            ->whereDate('featured_until', '>=', now())
+            ->limit(6)
+            ->get();
+
         $this->data['trendings'] = Article::with('user')
             ->orderByDesc('view')
             ->when($this->data['trending'], fn($query) => $query->whereNot('id', $this->data['trending']->id))
             ->limit(6)
             ->get();
+
         $this->data['latest'] = Article::with('user')
             ->when($this->data['trending'], fn($query) => $query->whereNot('id', $this->data['trending']->id))
             ->orderByDesc('created_at')
             ->limit(6)
             ->get();
-        $this->data['more'] = Article::with('user')
-            ->inRandomOrder()
-            ->limit(6)
-            ->get();
-
-        // dd($this->data);
 
         return view('web.home', $this->data);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Laravel\Controllers\Web;
 
+use App\Laravel\Action\IncrementArticleViewsAction;
 use App\Laravel\Models\Article;
 use App\Laravel\Models\Page;
 use App\Laravel\Models\User;
@@ -17,42 +18,21 @@ class ArticleController extends Controller
                 sed assumenda molestiae illum aliquam.";
     }
 
-    public function __invoke(PageRequest $request)
+    public function __invoke(PageRequest $request, IncrementArticleViewsAction $incrementViews, $id = null,)
     {
         $this->data['page_title'] = "Lorem Ipsum | Article Page";
-        $domain = $request->route('domain');
-        $id     = $request->route('id');
-
-        if ($domain) {
-            $user = User::where('domain', $domain)->firstOrFail();
-            $this->data['record'] = Article::with('user')
-                ->where('user_id',  $user->id)
-                ->findOrFail($id);
-
-            $this->data['trending'] = Article::with('user')
-                ->whereNot('id', $this->data['record']->id)
-                ->where('user_id',  $user->id)
-                ->orderByDesc('view')
-                ->limit(3)
-                ->get();
-
-            $this->data['featured'] = Article::with('user')
-                ->whereNot('id', $this->data['record']->id)
-                ->where('user_id',  $user->id)
-                ->inRandomOrder()
-                ->limit(3)
-                ->get();
-
-            return view('web.article', $this->data);
-        }
 
         $this->data['record'] = Article::with('user')
             ->find($id);
+
+        $incrementViews($this->data['record']);
+
         $this->data['trending'] = Article::with('user')
             ->whereNot('id', $this->data['record']->id)
             ->orderByDesc('view')
             ->limit(3)
             ->get();
+
         $this->data['featured'] = Article::with('user')
             ->whereNot('id', $this->data['record']->id)
             ->inRandomOrder()

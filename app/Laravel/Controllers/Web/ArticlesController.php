@@ -17,18 +17,9 @@ class ArticlesController extends Controller
                 sed assumenda molestiae illum aliquam.";
     }
 
-    public function __invoke(PageRequest $request, $domain = null)
+    public function __invoke(PageRequest $request)
     {
         $this->data['page_title'] = "List of Articles Page";
-
-        if ($domain) {
-            $user = User::where('domain', $domain)->firstOrFail();
-            $this->data['records'] = Article::with('user')
-                ->where('user_id', $user->id)
-                ->latest('created_at')
-                ->get();
-            return view('web.articles', $this->data);
-        }
 
         $this->data['records'] = Article::with('user')
             ->inRandomOrder()

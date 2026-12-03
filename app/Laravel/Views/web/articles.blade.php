@@ -12,21 +12,14 @@
             @forelse ($records as $record)
                 <div class="col">
                     <article>
-                        <img src="{{ asset('assets/images/article-' . rand(6, 10) . '.jpg') }}" class="story-img"
-                            alt="">
-                        <a href="{{ request()->route('domain')
-                            ? route('domain.articles.show', ['domain' => $record->user->domain, 'id' => $record->id])
-                            : route('web.articles.show', $record->id) }}"
+                        <img src="{{ $record->image_url }}" class="story-img" alt="">
+                        <a href="{{ route('web.articles.show', $record->id) }}"
                             class="story-link headline headline-md d-block mb-1">
                             {{ $record->title }}
                         </a>
                         <div class="d-flex justify-content-between">
                             <p class="meta">By
-
-                                <a
-                                    @if ($record->user->domain) href="{{ route('domain.about', $record->user->domain) }}" @endif>
-                                    <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
-                                </a>
+                                <strong>{{ $record->user->first_name }} {{ $record->user->last_name }}</strong>
                                 &middot;
                                 <i class="bi bi-eye-fill mx-1"></i><strong>{{ $record->view }}</strong>
                             </p>
