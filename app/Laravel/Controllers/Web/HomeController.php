@@ -31,7 +31,7 @@ class HomeController extends Controller
             ->first();
 
         $this->data['featured'] = Article::with('user')
-            ->whereDate('featured_until', '>=', now())
+            ->where('is_featured', true)
             ->limit(6)
             ->get();
 

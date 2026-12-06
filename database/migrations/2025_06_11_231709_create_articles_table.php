@@ -19,6 +19,7 @@ return new class extends Migration
             // $table->string('image')->nullable();
             $table->integer('view')->default(0);
             $table->timestamp('featured_until')->nullable();
+            $table->boolean('is_featured')->default(false);
 
 
             $table->text('directory')->nullable();

@@ -85,7 +85,8 @@ class DatabaseSeeder extends Seeder
                         ->map(fn($p) => '<p>' . $p . '</p>')
                         ->implode("\n"),
                     'view'       => fake()->numberBetween(100, 1000),
-                    'featured_until' => rand(0, 1) ? now()->addDays(rand(1, 60)) : null,
+                    // 'featured_until' => rand(0, 1) ? now()->addDays(rand(1, 60)) : null,
+                    // 'is_featured' => rand(0, 1),
                     'created_at' => $createdAt,
                     'updated_at' => $createdAt,
                 ]);

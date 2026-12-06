@@ -16,12 +16,19 @@
                 <div class="summary-user">
                     <span class="avatar" aria-hidden="true"><i class="bi bi-folder-fill"></i></span>
                     <div class="min-w-0">
-                        <h1 class="summary-name">
-                            Article Management
-                        </h1>
+                        <h1 class="summary-name">Article Management</h1>
                         <div class="summary-email">Manage article.</div>
                     </div>
                 </div>
+
+                <form method="GET" class="summary-actions">
+                    <select name="filter" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="latest" @selected($filter === 'latest')>Latest</option>
+                        <option value="oldest" @selected($filter === 'oldest')>Oldest</option>
+                        <option value="views" @selected($filter === 'views')>Most viewed</option>
+                        <option value="inactive" @selected($filter === 'inactive')>Inactive</option>
+                    </select>
+                </form>
             </div>
 
             <div class="table-responsive">
@@ -45,10 +52,31 @@
                                             <p class="m-0">
                                                 {{ $record->title }}
                                             </p>
-                                            <div class="article-sub text-muted">
-                                                By <span class=""> {{ $record->user->first_name }}
-                                                    {{ $record->user->last_name }}</span> &middot; <i
-                                                    class="bi bi-eye-fill mx-1"></i> {{ $record->view }}
+                                            <div class="article-meta">
+                                                <span class="meta-item">
+                                                    <i class="bi bi-person-fill" aria-hidden="true"></i>
+                                                    {{ $record->user->first_name }} {{ $record->user->last_name }}
+                                                </span>
+
+                                                <span class="meta-item">
+                                                    <i class="bi bi-clock" aria-hidden="true"></i>
+                                                    {{ $record->created_at->diffForHumans() }}
+                                                </span>
+
+                                                <span class="meta-item">
+                                                    <i class="bi bi-eye-fill" aria-hidden="true"></i>
+                                                    {{ number_format($record->view) }}
+                                                </span>
+
+                                                @if ($record->trashed())
+                                                    <span class="status-tag status-inactive">
+                                                        <i class="bi bi-eye-slash-fill" aria-hidden="true"></i> Inactive
+                                                    </span>
+                                                @else
+                                                    <span class="status-tag status-active">
+                                                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Active
+                                                    </span>
+                                                @endif
                                             </div>
                                         </div>
                                     </h5>
@@ -133,8 +161,46 @@
             min-width: 0;
         }
 
-        .article-sub {
-            font-size: 0.7rem
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .35rem .9rem;
+            margin-top: .2rem;
+            font-size: .78rem;
+            color: var(--ink-muted);
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+        }
+
+        .meta-item i {
+            font-size: .85rem;
+            color: #7a9692;
+        }
+
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .1rem .55rem;
+            border-radius: 9999px;
+            font-size: .72rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .status-active {
+            background: rgba(20, 184, 166, .15);
+            color: #0f766e;
+        }
+
+        .status-inactive {
+            background: rgba(220, 53, 69, .12);
+            color: #b02a37;
         }
 
         .avatar {
@@ -168,7 +234,14 @@
 
         .summary-actions {
             display: flex;
+            flex-wrap: wrap;
+            align-items: center;
             gap: .6rem;
+        }
+
+        .toolbar-select {
+            width: auto;
+            flex: 0 0 auto;
         }
 
         .count-pill {
