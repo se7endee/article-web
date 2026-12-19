@@ -20,6 +20,9 @@ return new class extends Migration
             $table->timestamp('password_changed_at')->nullable();
             $table->rememberToken();
             $table->timestamp('restricted_at')->nullable();
+            $table->string('otp')->nullable();
+            $table->timestamp('otp_created_at')->nullable();
+            $table->string('reset_token')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
